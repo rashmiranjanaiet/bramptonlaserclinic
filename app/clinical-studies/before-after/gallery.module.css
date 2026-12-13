@@ -27,6 +27,7 @@
   margin: 13px 0 0;
   font-size: clamp(53px, 6.5vw, 113px);
   line-height: 0.94;
+  white-space: normal;
 }
 
 .heroHead h1 em {
@@ -55,6 +56,7 @@
 
 .bannerImage {
   position: relative;
+  width: 100%;
   aspect-ratio: 1787 / 880;
   overflow: hidden;
   border-radius: clamp(12px, 2vw, 24px);
@@ -63,6 +65,7 @@
 
 .bannerImage img {
   object-fit: contain;
+  object-position: center;
   animation: banner-in 850ms ease-out both;
 }
 
@@ -313,8 +316,8 @@
 }
 
 @keyframes banner-in {
-  from { opacity: 0.65; scale: 1.025; }
-  to { opacity: 1; scale: 1; }
+  from { opacity: 0.65; }
+  to { opacity: 1; }
 }
 
 @keyframes pulse-dots {

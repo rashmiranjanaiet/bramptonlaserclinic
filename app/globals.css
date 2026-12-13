@@ -1432,6 +1432,7 @@ footer.blockpad{min-height:40svh}.google-review-cards{display:grid;grid-template
 .treatment-detail-sections h2{font-size:clamp(30px,2.7vw,48px);margin:0 0 18px}
 .treatment-detail-sections p{font-size:clamp(17px,1.2vw,21px);line-height:1.55;color:#555;max-width:60ch}
 .treatment-detail-actions{display:flex;gap:30px;flex-wrap:wrap;margin-top:70px}
+.treatment-detail-intro + .treatment-detail-actions{margin-top:0}
 @media(max-width:760px){.treatment-detail-intro,.treatment-detail-sections{grid-template-columns:1fr}.treatment-detail-intro{gap:25px}.treatment-detail-intro>p{margin-top:0}.treatment-detail-image{aspect-ratio:1.2}}
 .service-reel-link{display:block;cursor:pointer}
 .service-reel-link .service-selected-image{object-fit:cover;animation:service-picture-in .35s ease-out both}
@@ -1516,9 +1517,58 @@ footer.blockpad{min-height:40svh}.google-review-cards{display:grid;grid-template
 .skin-comparison-labels{display:flex;justify-content:space-between;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:#a50b12;margin-top:12px}
 .skin-comparison figcaption{display:flex;justify-content:space-between;gap:15px;font-size:14px;color:#666;margin-top:8px}
 .skin-comparison figcaption strong{color:#111}
+.skin-rejuvenation-examples .skin-comparison {
+  width: 80%;
+  margin-inline: auto;
+}
+.skin-comparison-enlarge,
+.skin-comparison-dialog-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  color: #a50b12;
+  font-size: 14px;
+  font-weight: 600;
+}
+.skin-comparison-enlarge {
+  margin-top: 6px;
+}
+.skin-comparison-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, max(920px, 46vw));
+  max-height: 90dvh;
+  margin: auto;
+  overflow: auto;
+  border: 1px solid #ecd9dc;
+  border-radius: 10px;
+  background: #fff;
+  color: #141414;
+}
+.skin-comparison-dialog::backdrop {
+  background: rgb(30 23 27 / 65%);
+}
+.skin-comparison-dialog-bar {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #fff;
+}
+.skin-comparison-dialog-body {
+  padding: 0 16px 16px;
+}
+.skin-rejuvenation-examples .skin-comparison-frame:focus-within {
+  outline: 3px solid #996100;
+  outline-offset: 2px;
+}
 .skin-detail-studies{margin:90px 0}
 .skin-detail-studies>a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 28px;margin:12px 0;background:linear-gradient(100deg,#fcf7f7,#efd4db);font-size:clamp(17px,1.25vw,23px)}
-.skin-detail-studies>a strong{white-space:nowrap;color:#aa0c18}
 @media(max-width:760px){.skin-detail-hero{grid-template-columns:1fr}.skin-detail-hero>img{height:300px}.skin-detail-hero>div{padding:30px var(--pad) 45px}.skin-detail-solution,.skin-detail-gallery>div{grid-template-columns:1fr}.skin-comparison figcaption{display:block}.skin-comparison figcaption span{display:block}}
 .vessels-hero{position:relative;aspect-ratio:3 / 1;max-height:720px;background:#fff;overflow:hidden}
 .vessels-hero img{object-fit:contain;opacity:0;transition:opacity 1s ease}

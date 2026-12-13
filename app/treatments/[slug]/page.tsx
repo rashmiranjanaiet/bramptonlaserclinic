@@ -23,7 +23,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
     <div className="treatment-detail blockpad">
       {imageHero&&<h1 className="lash-detail-title">{detail.title}</h1>}
       <div className="treatment-detail-intro"><p>{detail.intro}</p><div className={`treatment-detail-image ${slug==='overview'?'treatment-detail-waist':''}`}><Image src={detail.image.startsWith('/')?detail.image:`/original-images/images/${detail.image}`} alt={`${detail.title} treatment imagery`} fill sizes="(max-width:760px) 90vw, 42vw" /></div></div>
-      <div className="treatment-detail-sections">{detail.sections.map(section=><section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}</div>
+      {detail.sections.length>0&&<div className="treatment-detail-sections">{detail.sections.map(section=><section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}</div>}
       <div className="treatment-detail-actions"><Link className="textlink" href="/treatments">← All treatments</Link><Link className="textlink" href="/location#consultation">Ask about this treatment ↗</Link></div>
     </div>
   </PageShell>;

@@ -101,22 +101,32 @@ export const pdfLibrary = [
     "items": [
       {
         "title": "Real-Time Melanin Measurements to Optimize Treatment Settings and Avoid Complications",
+        "subject": "Measuring melanin before treatment",
+        "description": "A five-centre study compared starting settings based on melanin readings with settings clinicians selected for intense pulsed light (IPL).",
         "file": "real-time-melanin.pdf"
       },
       {
         "title": "Design and Evaluation of a Novel Portable Erythema Melanin Meter",
+        "subject": "A portable meter for redness and pigmentation",
+        "description": "Researchers built and tested a handheld instrument that uses reflected light to measure skin redness and pigmentation.",
         "file": "design-and-evaluation-of-a-novel-prtable-erythema-melanin-meter.pdf"
       },
       {
         "title": "Skin Pigmentation Index as a Predictive Parameter for Optimizing Laser and Light Treatments",
+        "subject": "Skin pigmentation and response to pulsed light",
+        "description": "This study examined how a pigmentation reading taken before light-based hair removal related to skin reactions.",
         "file": "skin-pigmentation-index-as-a-predictive-parameter-for-optimizing-laser.pdf"
       },
       {
         "title": "Objective Measurement Device for Melanin Optical Density:",
+        "subject": "How the Skintel melanin reader works",
+        "description": "This technical paper explains how Skintel uses reflected light at three wavelengths to estimate the amount of melanin in skin.",
         "file": "skintel_technical.pdf"
       },
       {
         "title": "New Methods for Guidance of Light-Based Treatments",
+        "subject": "Using Skintel readings to guide IPL test spots",
+        "description": "This clinical paper explored how measured melanin could guide the starting settings for IPL test spots.",
         "file": "skintel_clinical_r2.pdf"
       }
     ]

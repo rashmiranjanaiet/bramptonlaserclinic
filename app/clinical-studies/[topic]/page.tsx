@@ -1,6 +1,7 @@
 ﻿import PageShell from '@/components/layout/PageShell'
 import Image from 'next/image'
 import OneShotImage from '@/components/sections/OneShotImage'
+import StudyPdfLink from '@/components/sections/StudyPdfLink'
 import {ArrowLeft,ArrowUpRight} from 'lucide-react'
 import {notFound} from 'next/navigation'
 import {pdfLibrary} from '@/data/pdfLibrary'
@@ -18,7 +19,10 @@ export default async function Page({params}:{params:Promise<{topic:string}>}){
   const selected=topics.find(item=>item.slug===topic)
   if(!selected)notFound()
   const group=pdfLibrary[selected.index]
-  const pdfItems=<div className={styles.detailItems}>{group.items.map((item,n)=><a key={item.file} href={'/pdf/'+item.file} target="_blank" rel="noopener noreferrer"><span>{String(n+1).padStart(2,'0')}</span><Image src="/images/pdf-artwork.png" alt="PDF" width={38} height={38} className={styles.pdfIcon}/><strong>{item.title}</strong><ArrowUpRight size={20}/></a>)}</div>
+  const pdfItems=<div className={styles.detailItems}>{group.items.map((item,n)=>
+    'subject' in item ? <StudyPdfLink key={item.file} {...item}/> :
+    <a key={item.file} href={'/pdf/'+item.file} target="_blank" rel="noopener noreferrer"><span>{String(n+1).padStart(2,'0')}</span><Image src="/images/pdf-artwork.png" alt="PDF" width={38} height={38} className={styles.pdfIcon}/><strong>{item.title}</strong><ArrowUpRight size={20}/></a>
+  )}</div>
   return <PageShell title={selected.name} kicker="Clinical Studies" hideHero>
     <section className={`blockpad ${styles.detail}`}>
       <a className={styles.back} href="/clinical-studies"><ArrowLeft size={18}/> All Clinical Studies</a>
