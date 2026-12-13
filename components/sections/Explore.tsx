@@ -1,9 +1,11 @@
 'use client'
-import {useEffect,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import {ArrowUpRight,MoveHorizontal} from 'lucide-react'
 import {motion,MotionConfig} from 'motion/react'
+import {gsap} from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {services,site,phone,tel} from '@/data/clinic'
 import {Book} from '../layout/Header'
 const SkinAnatomy=dynamic(()=>import('../three/SkinAnatomy'),{ssr:false})
@@ -32,11 +34,43 @@ return <section id="technology"><div className="split blockpad"><div><div classN
 <div className="anatomy-list">{anatomy.map((part,i)=><button key={part.name} aria-pressed={index===i} onClick={()=>set(i)}>{part.name}</button>)}</div>
 </div><div><div className="anatomy-model"><SkinAnatomy selected={index} onSelect={set}/></div><small>Drag to rotate, scroll to zoom, or click a part. The beam and tissue proportions are illustrative; real treatment depth and effects vary by device and settings.</small><small className="anatomy-source">Learn more: <a href="https://pubmed.ncbi.nlm.nih.gov/35165220/" target="_blank" rel="noopener noreferrer">skin rejuvenation review</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK560613/" target="_blank" rel="noopener noreferrer">selective photothermolysis</a></small></div></div></section>}
 export function Compare(){
-const [value,set]=useState(50),[pair,choose]=useState(1)
-return <div className="results"><h3>Before &amp; After</h3><p>Published examples from outside physicians. These are not documented Brampton Laser Clinic results.</p>
-<div className="compare" role="group" aria-label={pair===1?"Cheek pigmentation comparison":"Facial redness comparison"}>{[0,1].map(i=><div key={i} style={{clipPath:i?'inset(0 0 0 '+value+'%)':'none'}}><Image unoptimized src={'/images/skin_rej'+pair+'.jpg'} width={409} height={149} alt="" style={{left:i?'-104.5%':0}}/></div>)}<MoveHorizontal aria-hidden style={{left:value+'%'}}/><input type="range" aria-label="Reveal before photo on the left" value={value} onChange={e=>set(+e.target.value)}/></div>
-<div className="flex justify-between"><small>Before</small><small>After</small></div>
-<p>Photos courtesy of {pair===1?'Haneef Alibhai, MD':'Sean Doherty, MD, Boston Plastic Surgery Associates'}.</p><button className="textlink" onClick={()=>choose(3-pair)}>View other example →</button></div>}
+  const [value,set]=useState(50),[pair,choose]=useState(1)
+  const imageFrame=useRef<HTMLDivElement>(null)
+  const manuallyAdjusted=useRef(false)
+
+  useEffect(()=>{
+    gsap.registerPlugin(ScrollTrigger)
+    const motion=gsap.matchMedia()
+    motion.add('(prefers-reduced-motion: no-preference)',()=>{
+      const reveal=ScrollTrigger.create({
+        trigger:imageFrame.current,
+        start:'top 85%',
+        end:'+=160',
+        onUpdate:({progress})=>{
+          if(!manuallyAdjusted.current)set(Math.round(75-50*progress))
+        },
+      })
+      return ()=>reveal.kill()
+    })
+    return ()=>motion.revert()
+  },[])
+
+  return <div className="results">
+    <h3>Before &amp; After</h3>
+    <p hidden>Published examples from outside physicians. These are not documented Brampton Laser Clinic results.</p>
+    <div ref={imageFrame} className="compare" role="group" aria-label={pair===1?"Cheek pigmentation comparison":"Facial redness comparison"}>
+      {[0,1].map(i=><div key={i} style={{clipPath:i?'inset(0 0 0 '+value+'%)':'none'}}><Image unoptimized src={'/images/skin_rej'+pair+'.jpg'} width={409} height={149} alt="" style={{left:i?'-104.5%':0}}/></div>)}
+      <MoveHorizontal aria-hidden style={{left:value+'%'}}/>
+      <input type="range" aria-label="Reveal before photo on the left" value={value} onChange={e=>{
+        manuallyAdjusted.current=true
+        set(e.target.valueAsNumber)
+      }}/>
+    </div>
+    <div className="flex justify-between"><small>Before</small><small>After</small></div>
+    <p hidden>Photos courtesy of {pair===1?'Haneef Alibhai, MD':'Sean Doherty, MD, Boston Plastic Surgery Associates'}.</p>
+    <button className="textlink" onClick={()=>choose(3-pair)}>View other example →</button>
+  </div>
+}
 export function Consultation(){
 const [name,set]=useState(''),[review,show]=useState(false)
 useEffect(()=>{function pick(e:Event){set((e as CustomEvent).detail);show(false)}window.addEventListener('selectService',pick);return()=>window.removeEventListener('selectService',pick)},[])

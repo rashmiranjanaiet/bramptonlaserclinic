@@ -25,7 +25,6 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
       <div className="treatment-detail-intro"><p>{detail.intro}</p><div className={`treatment-detail-image ${slug==='overview'?'treatment-detail-waist':''}`}><Image src={detail.image.startsWith('/')?detail.image:`/original-images/images/${detail.image}`} alt={`${detail.title} treatment imagery`} fill sizes="(max-width:760px) 90vw, 42vw" /></div></div>
       <div className="treatment-detail-sections">{detail.sections.map(section=><section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}</div>
       <div className="treatment-detail-actions"><Link className="textlink" href="/treatments">← All treatments</Link><Link className="textlink" href="/location#consultation">Ask about this treatment ↗</Link></div>
-      <p className="treatment-detail-source">Adapted from the clinic’s <a href={`https://www.bramptonlaserclinic.com/${detail.source}`} target="_blank" rel="noopener noreferrer">original {detail.title} page ↗</a>. Its equipment and promotional details may be historical; confirm current offerings with the clinic.</p>
     </div>
   </PageShell>;
 }

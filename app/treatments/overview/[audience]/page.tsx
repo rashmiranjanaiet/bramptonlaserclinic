@@ -29,7 +29,6 @@ export default async function Page({ params }: { params: Promise<{ audience: str
     <section className={styles.audienceContent}>
       <div className={styles.audienceHeading}><h2>{women ? "Women" : "Men"}</h2><Link href="/treatments/overview">← Back to Overview</Link></div>
       <div className={styles.audienceSections}>{overviewAudience[audience].map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
-      <p className={styles.sourceNote}>This text describes Palomar technology from the clinic&apos;s older overview. Please ask the clinic which treatments and devices it currently offers.</p>
     </section>
   </PageShell>;
 }

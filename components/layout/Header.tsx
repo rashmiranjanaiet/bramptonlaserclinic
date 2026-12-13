@@ -1,10 +1,11 @@
 "use client";
 import Image from "next/image";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
-import { links, navigationHref, services, tel } from "@/data/clinic";
+import { links, navigationHref, services, skinTypingPath, tel } from "@/data/clinic";
 import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import HeaderWalkers from "./HeaderWalkers";
+import SocialLink from "./SocialLink";
 export function Book() {
   return (
     <a className="cta" href={tel} aria-label="Call Brampton Laser Clinic to book a consultation">
@@ -63,13 +64,13 @@ export default function Header() {
         />
       </a>
       <div className="header-socials" aria-label="Social media">
-        <a href="https://www.facebook.com/search/top?q=Brampton%20Laser%20Clinic" target="_blank" rel="noopener noreferrer" aria-label="Find Brampton Laser Clinic on Facebook"><span className="social-facebook">f</span></a>
-        <a href="https://x.com/search?q=Brampton%20Laser%20Clinic" target="_blank" rel="noopener noreferrer" aria-label="Find Brampton Laser Clinic on X"><span className="social-twitter">𝕏</span></a>
+        <SocialLink platform="Facebook" />
+        <SocialLink platform="X" />
         <div className="header-phone">
           <button type="button" aria-label="Show phone number" aria-expanded={phoneOpen} aria-controls="header-phone-number" onClick={() => setPhoneOpen(!phoneOpen)}><Phone size={16} /></button>
           {phoneOpen && <a id="header-phone-number" className="header-phone-number" href="tel:+16477092737">647-709-2737</a>}
         </div>
-        <a href="https://www.instagram.com/explore/search/keyword/?q=Brampton%20Laser%20Clinic" target="_blank" rel="noopener noreferrer" aria-label="Find Brampton Laser Clinic on Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="18" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>
+        <SocialLink platform="Instagram" />
       </div>
       <button
         className="burger"
@@ -115,7 +116,7 @@ export default function Header() {
                             new CustomEvent("preview", { detail: i }),
                           )
                         }
-                        href="/treatments#treatments"
+                        href={s.name === "Skin Typing" ? skinTypingPath : "/treatments#treatments"}
                       >
                         {s.name}
                       </a>

@@ -43,3 +43,47 @@
   .vascularLayout .detailItems{width:100%}
   .hairLead .hairTitle{font-size:clamp(54px,12vw,90px);top:42px;right:var(--pad);width:55%}
 }
+
+.railHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: clamp(16px, 2vw, 32px);
+}
+
+.railHeader p {
+  max-width: 66ch;
+  margin: 0;
+  color: #666;
+  font-size: clamp(16px, 1.25vw, 21px);
+}
+
+.railButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.railButtons button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e6d4d1;
+  border-radius: 50%;
+  color: #a31319;
+}
+
+.railButtons button:hover {
+  background: #fbecea;
+}
+
+/* Let the page take over at the ends of the horizontal rail. */
+:global(.lenis) .cards[data-lenis-prevent-horizontal] {
+  overscroll-behavior-y: auto;
+}
+
+.cards {
+  scroll-padding-inline: 2px;
+}

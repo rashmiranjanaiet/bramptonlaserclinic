@@ -3,6 +3,7 @@ export const phone = "647-709-2737",
   tel = "tel:+16477092737";
 export const address = "10416 Airport Rd, Brampton, ON L6R 3J6";
 export const beforeAfterPath = "/clinical-studies/before-after";
+export const skinTypingPath = "/clinical-studies/skin-typing";
 export const links = [
   "Home",
   "Clinical Studies",

@@ -1,4 +1,5 @@
 import Header from "@/components/layout/Header";
+import SiteFooter from "@/components/layout/SiteFooter";
 import Hero from "@/components/sections/Hero";
 import { Compare } from "@/components/sections/Explore";
 import HomeTreatmentCarousel from "@/components/sections/HomeTreatmentCarousel";
@@ -8,13 +9,11 @@ import {
   phone,
   tel,
   address,
-  links,
-  navigationHref,
+  skinTypingPath,
 } from "@/data/clinic";
 import WelcomeMosaic from "@/components/sections/WelcomeMosaic";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 export default function Home() {
   return (
     <div id="home">
@@ -73,7 +72,7 @@ export default function Home() {
             {[
               ["Hair Removal", "/clinical-studies/hair-removal"],
               ["Vascular Lesions", "/clinical-studies/vascular-lesions"],
-              ["Skin Typing", "/clinical-studies/skin-typing"],
+              ["Skin Typing", skinTypingPath],
               ["Photorejuvenation", "/clinical-studies/photorejuvenation"],
             ].map(([l, href]) => (
               <Link key={l} href={href} className="row">
@@ -85,44 +84,7 @@ export default function Home() {
           <Compare />
         </section>
       </main>
-      <footer id="location" className="blockpad">
-        <div>
-          <a href="/">
-            <Image
-              src="/logo/logo.png"
-              alt="Brampton Laser Clinic"
-              width={235}
-              height={75}
-              unoptimized
-            />
-          </a>
-          <div>
-            <h2>Location</h2>
-            <a
-              href={
-                "https://www.google.com/maps/search/?api=1&query=" +
-                encodeURIComponent('Brampton Laser Clinic, '+address+', Canada')
-              }
-            >
-              <MapPin />
-              {address}
-            </a>
-            <a href={tel}>
-              <Phone />
-              {phone}
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Brampton%20Laser%20Clinic%2C%2010416%20Airport%20Rd%2C%20Brampton%2C%20ON%20L6R%203J6%2C%20Canada" target="_blank" rel="noopener noreferrer">Read Google reviews ↗</a>
-          </div>
-          <div>
-            {links.map((l) => (
-              <a key={l} href={navigationHref(l)}>
-                {l}
-              </a>
-            ))}
-          </div>
-        </div>
-        <small>© Brampton Laser Clinic</small>
-      </footer>
+      <SiteFooter id="location" />
       <Motion />
     </div>
   );
