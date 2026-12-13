@@ -1,0 +1,25 @@
+import PageShell from "@/components/layout/PageShell";
+import { Treatments, Technology } from "@/components/sections/Explore";
+import { Book } from "@/components/layout/Header";
+import Image from "next/image";
+
+export const metadata = {
+  title: "Treatments | Brampton Laser Clinic",
+  description: "Explore laser hair removal, skin rejuvenation, lashes, microblading, facial vessels and facials at Brampton Laser Clinic.",
+  alternates: { canonical: "/treatments" },
+};
+
+export default function Page() {
+  return <PageShell title="Treatments" kicker="Explore our services" hideHero>
+    <section className="treatments-image-hero" aria-label="Explore our services">
+      <Image src="/images/treatments/radiant-beauty-collage.png" alt="Collage showing beauty and skin treatments" fill priority sizes="100vw" />
+    </section>
+    <Treatments />
+    <Technology />
+    <section className="blockpad closing">
+      <h2>Find your <em>next step.</em></h2>
+      <p>Ask our team about suitability, options and availability for your treatment.</p>
+      <Book />
+    </section>
+  </PageShell>;
+}

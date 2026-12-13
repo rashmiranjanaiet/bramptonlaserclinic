@@ -1,0 +1,31 @@
+import PageShell from '@/components/layout/PageShell';
+import Image from 'next/image';
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {treatmentDetails} from '@/data/treatmentDetails';
+import HairRemovalDetail from '@/components/sections/HairRemovalDetail';
+import SkinRejuvenationDetail from '@/components/sections/SkinRejuvenationDetail';
+import FacialVesselsDetail from '@/components/sections/FacialVesselsDetail';
+import TreatmentTransitionHero from '@/components/sections/TreatmentTransitionHero';
+
+export function generateStaticParams(){return treatmentDetails.map(({slug})=>({slug}));}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const detail=treatmentDetails.find(item=>item.slug===slug);return {title:`${detail?.title??'Treatment'} | Brampton Laser Clinic`,description:detail?.intro};}
+export default async function Page({params}:{params:Promise<{slug:string}>}){
+  const {slug}=await params;
+  const detail=treatmentDetails.find(item=>item.slug===slug);
+  if(!detail)notFound();
+  if(slug==='hair-removal')return <PageShell title="Hair Removal" kicker="Treatment guide" hideHero><HairRemovalDetail /></PageShell>;
+  if(slug==='skin-rejuvenation')return <PageShell title="Skin Rejuvenation" kicker="Treatment guide" hideHero><SkinRejuvenationDetail /></PageShell>;
+  if(slug==='facial-vessels')return <PageShell title="Facial Vessels" kicker="Treatment guide" hideHero><FacialVesselsDetail /></PageShell>;
+  const imageHero=slug==='lash-lift'||slug==='lash-extensions'||slug==='microblading';
+  return <PageShell title={detail.title} kicker="Treatment guide" hideHero={imageHero}>
+    {imageHero&&<TreatmentTransitionHero kind={slug}/>}
+    <div className="treatment-detail blockpad">
+      {imageHero&&<h1 className="lash-detail-title">{detail.title}</h1>}
+      <div className="treatment-detail-intro"><p>{detail.intro}</p><div className={`treatment-detail-image ${slug==='overview'?'treatment-detail-waist':''}`}><Image src={detail.image.startsWith('/')?detail.image:`/original-images/images/${detail.image}`} alt={`${detail.title} treatment imagery`} fill sizes="(max-width:760px) 90vw, 42vw" /></div></div>
+      <div className="treatment-detail-sections">{detail.sections.map(section=><section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}</div>
+      <div className="treatment-detail-actions"><Link className="textlink" href="/treatments">← All treatments</Link><Link className="textlink" href="/location#consultation">Ask about this treatment ↗</Link></div>
+      <p className="treatment-detail-source">Adapted from the clinic’s <a href={`https://www.bramptonlaserclinic.com/${detail.source}`} target="_blank" rel="noopener noreferrer">original {detail.title} page ↗</a>. Its equipment and promotional details may be historical; confirm current offerings with the clinic.</p>
+    </div>
+  </PageShell>;
+}
