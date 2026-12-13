@@ -65,8 +65,53 @@ export default function useHorizontalCardScroll() {
       move(direction);
     };
 
+    let start: Touch | undefined;
+    let captured = false;
+    let advanced = false;
+    let pageStart: number | undefined;
+    const onTouchStart = (event: TouchEvent) => {
+      start = event.touches.length === 1 && isPhotoCentered() ? event.touches[0] : undefined;
+      captured = advanced = false;
+      pageStart = undefined;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (!start || event.touches.length !== 1 || !event.cancelable) {
+        start = undefined;
+        return;
+      }
+      const finger = event.touches[0];
+      const dy = start.clientY - finger.clientY;
+      if (!captured) {
+        if (Math.abs(dy) <= Math.abs(start.clientX - finger.clientX)) {
+          start = undefined;
+          return;
+        }
+        // Some mobile browsers keep vertical gestures inside the last snap point.
+        if ((dy < 0 && track.scrollLeft <= 1) ||
+            (dy > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2)) {
+          pageStart = window.scrollY;
+        }
+        captured = true;
+      }
+      event.preventDefault();
+      if (pageStart !== undefined) {
+        window.scrollTo({ top: pageStart + dy, behavior: "instant" });
+        return;
+      }
+      if (!advanced && Math.abs(dy) >= 28) {
+        advanced = true;
+        move(Math.sign(dy));
+      }
+    };
+
+    track.addEventListener("touchstart", onTouchStart, { passive: true });
+    track.addEventListener("touchmove", onTouchMove, { passive: false });
     track.addEventListener("wheel", onWheel, { passive: false });
-    return () => track.removeEventListener("wheel", onWheel);
+    return () => {
+      track.removeEventListener("touchstart", onTouchStart);
+      track.removeEventListener("touchmove", onTouchMove);
+      track.removeEventListener("wheel", onWheel);
+    };
   }, [move]);
 
   return { rail, move };

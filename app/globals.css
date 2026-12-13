@@ -736,6 +736,10 @@ footer svg {
   }
 }
 @media (max-width: 990px) {
+  header > nav {
+    position: absolute;
+    z-index: 2;
+  }
   header {
     padding: 0 var(--pad);
   }
@@ -1403,13 +1407,35 @@ footer.blockpad{min-height:40svh}.google-review-cards{display:grid;grid-template
 .price-note{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #eadbd6;padding-top:30px}
 .price-note .textlink{display:inline-flex;gap:10px;align-items:center;white-space:nowrap}
 @media(max-width:760px){
-  .testimonials-hero-copy{top:7%}
+  .testimonials-hero, .price-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .testimonials-hero-copy, .price-hero-copy {
+    position: static;
+    width: 100%;
+    max-width: none;
+    padding: 32px var(--pad) 24px;
+    text-align: center;
+  }
+  .testimonials-hero-copy .eyebrow, .price-hero-copy .eyebrow {
+    justify-content: center;
+  }
+  .testimonials-hero-copy h1, .price-hero-copy h1 {
+    font-size: clamp(38px, 13vw, 68px);
+    line-height: 1.05;
+    margin: 16px 0 10px;
+    white-space: normal;
+  }
+  .testimonials-hero > img, .price-hero > img {
+    order: 1;
+    position: static !important;
+    height: min(82vw, 410px) !important;
+    object-position: 7% center;
+  }
+  .price-hero > img { object-position: 31% center; }
   .coming-soon{font-size:clamp(20px,5vw,30px)}
-  .price-hero{min-height:650px}
-  .price-hero>img{object-position:38% center}
-  .price-hero-copy{top:8%;right:var(--pad);max-width:66%;text-align:right}
-  .price-hero-copy .eyebrow{justify-content:flex-end}
-  .price-hero-copy h1{font-size:clamp(53px,12vw,88px)}
   .price-feature{grid-template-columns:1fr;gap:0;min-height:0;margin-bottom:70px}
   .price-feature-reverse .price-feature-image,.price-feature-reverse .price-feature-table{grid-column:auto;grid-row:auto}
   .price-feature-table{order:1;padding:25px 18px}
@@ -1570,6 +1596,11 @@ footer.blockpad{min-height:40svh}.google-review-cards{display:grid;grid-template
 .skin-detail-studies{margin:90px 0}
 .skin-detail-studies>a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 28px;margin:12px 0;background:linear-gradient(100deg,#fcf7f7,#efd4db);font-size:clamp(17px,1.25vw,23px)}
 @media(max-width:760px){.skin-detail-hero{grid-template-columns:1fr}.skin-detail-hero>img{height:300px}.skin-detail-hero>div{padding:30px var(--pad) 45px}.skin-detail-solution,.skin-detail-gallery>div{grid-template-columns:1fr}.skin-comparison figcaption{display:block}.skin-comparison figcaption span{display:block}}
+@media (max-width: 760px) {
+  .skin-detail-hero { grid-template-columns: minmax(0, 1fr); }
+  .skin-detail-hero > img, .skin-detail-hero > div { min-width: 0; }
+  .skin-detail-hero h1 { white-space: normal; overflow-wrap: anywhere; }
+}
 .vessels-hero{position:relative;aspect-ratio:3 / 1;max-height:720px;background:#fff;overflow:hidden}
 .vessels-hero img{object-fit:contain;opacity:0;transition:opacity 1s ease}
 .vessels-hero img.is-active{opacity:1}

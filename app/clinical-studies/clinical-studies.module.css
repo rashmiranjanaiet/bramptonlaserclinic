@@ -41,7 +41,20 @@
   .vascularTitle{order:-1}
   .vascularTitle h1{font-size:clamp(58px,13vw,90px)}
   .vascularLayout .detailItems{width:100%}
-  .hairLead .hairTitle{font-size:clamp(54px,12vw,90px);top:42px;right:var(--pad);width:55%}
+  .hairLead {
+    min-height: 0;
+    aspect-ratio: 1.85;
+    margin-bottom: 24px;
+  }
+  .hairLead .detailImage > img[src*="hair-removal-research"] {
+    object-position: left center;
+  }
+  .hairLead .hairTitle {
+    font-size: 8vw;
+    top: 12%;
+    right: var(--pad);
+    width: 40%;
+  }
 }
 
 .railHeader {
@@ -86,4 +99,11 @@
 
 .cards {
   scroll-padding-inline: 2px;
+}
+
+@media (max-width: 760px) {
+  .openingCopy { right: var(--pad); top: 30%; }
+  .openingCopy h1 { font-size: clamp(40px, 11vw, 68px); overflow-wrap: anywhere; }
+  .detailLead > div { min-width: 0; }
+  .detailLead h1 { overflow-wrap: anywhere; font-size: clamp(38px, 10vw, 70px); }
 }
