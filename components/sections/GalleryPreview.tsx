@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { beforeAfterPath } from "@/data/clinic";
 import { originalImages } from "@/data/originalImages";
 import styles from "./GalleryPreview.module.css";
 
@@ -27,13 +28,13 @@ export default function GalleryPreview() {
             website, collected in one browsable archive.
           </p>
         </div>
-        <a href="/gallery" className="textlink">
+        <a href={beforeAfterPath} className="textlink">
           View all images <ArrowUpRight size={18} />
         </a>
       </div>
       <div className={styles.grid}>
         {images.map((item) => (
-          <a href="/gallery" key={item.src} className={styles.tile}>
+          <a href={beforeAfterPath} key={item.src} className={styles.tile}>
             <Image
               src={item.src}
               alt={`${item.category} image from the original clinic website`}

@@ -2,7 +2,7 @@ import Header from "./Header";
 import Motion from "@/components/animations/Motion";
 import Image from "next/image";
 import { MapPin, Phone } from "lucide-react";
-import { address, phone, tel, links, slug } from "@/data/clinic";
+import { address, phone, tel, links, navigationHref } from "@/data/clinic";
 export default function PageShell({
   title,
   kicker,
@@ -58,7 +58,7 @@ export default function PageShell({
           </div>
           <div>
             {links.map((l) => (
-              <a href={l === "Home" ? "/" : "/" + slug(l)} key={l}>
+              <a href={navigationHref(l)} key={l}>
                 {l}
               </a>
             ))}

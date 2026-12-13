@@ -11,7 +11,7 @@ const routes = [
   "/clinical-studies",
   "/price-list",
   "/dermaloca-facials",
-  "/gallery",
+  "/clinical-studies/before-after",
   "/testimonials",
   "/location",
 ];
@@ -21,7 +21,7 @@ const labels = [
   "Clinical Studies",
   "Price List",
   "Dermaloca Facials",
-  "Gallery",
+  "Before & After",
   "Testimonials",
   "Location",
 ];
@@ -77,15 +77,26 @@ for (const photo of await page.locator(".facial-image img").all()) {
   await photo.scrollIntoViewIfNeeded();
   await photo.evaluate((img) => img.decode());
 }
-await page.goto("http://localhost:3100/gallery", {
+await page.goto("http://localhost:3100/clinical-studies/before-after", {
   waitUntil: "domcontentloaded",
 });
-assert.ok((await page.locator("figure").count()) >= 230);
+const galleryTopics = page.getByRole("navigation", { name: "Gallery topics" });
+assert.equal(await galleryTopics.getByRole("link").count(), 17);
+assert.equal(await page.getByRole("heading", { name: "Acne", exact: true }).count(), 1);
+await galleryTopics.getByRole("link", { name: /Hair Removal/ }).click();
+await page.getByRole("heading", { name: "Hair Removal", exact: true }).waitFor();
+assert.equal(await page.locator("main section:target figure").count(), 9);
+await galleryTopics.waitFor({ state: "hidden" });
+await page.locator("summary").filter({ hasText: "Show topics" }).click();
+await galleryTopics.waitFor({ state: "visible" });
+await galleryTopics.getByRole("link", { name: /Acne/ }).click();
+await galleryTopics.waitFor({ state: "hidden" });
+assert.equal(await page.locator("main section:target figure").count(), 11);
 await page.goto("http://localhost:3100/clinical-studies", {
   waitUntil: "domcontentloaded",
 });
 assert.equal(await page.locator('a[href$=\".pdf\"]').count(), 39);
 console.log(
-  "All eight routes, 230+ gallery images, 39 PDFs, facial photos and navigation passed",
+  "All eight routes, gallery topics, 39 PDFs, facial photos and navigation passed",
 );
 await browser.close();

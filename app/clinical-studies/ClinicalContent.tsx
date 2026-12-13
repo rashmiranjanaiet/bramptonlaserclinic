@@ -15,9 +15,9 @@ export default function ClinicalContent(){
         ['Vascular Lesions','/images/service-selector/08.png','vascular-lesions'],
         ['Hair Removal','/images/service-selector/01.png','hair-removal'],
         ['Skin Typing','/images/service-selector/07.png','skin-typing'],
-        ['Before & After','/images/skin_rej1.jpg','before-after'],
+        ['Before & After','/images/gallery-before-after.webp','before-after'],
         ['Photorejuvenation','/images/service-selector/05.png','photorejuvenation'],
-      ].map(([name,src,href])=><a className={styles.studyCard} href={`/clinical-studies/${href}`} key={name}><span className={styles.cardImage}><Image src={src} alt={name} fill sizes="(max-width:760px) 100vw, 31vw"/></span><span className={styles.cardLabel}>{name}<ArrowUpRight size={22}/></span></a>)}</div>
+      ].map(([name,src,href])=><a className={styles.studyCard} href={`/clinical-studies/${href}`} key={name}><span className={styles.cardImage}><Image src={src} alt="" fill sizes="(max-width:760px) 100vw, 31vw"/></span><span className={styles.cardLabel}>{name}<ArrowUpRight size={22}/></span></a>)}</div>
     </section>
 
  </>

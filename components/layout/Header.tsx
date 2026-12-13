@@ -1,8 +1,8 @@
 "use client";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
-import { links, slug, services } from "@/data/clinic";
-import { useState, useEffect, useRef } from "react";
+import { links, navigationHref, services } from "@/data/clinic";
+import { useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 export function Book({ name = "" }: { name?: string }) {
   return (
@@ -19,11 +19,9 @@ export function Book({ name = "" }: { name?: string }) {
 }
 export default function Header() {
   const [open, set] = useState(false),
-    [drop, show] = useState(false),
-    [active, mark] = useState("home");
+    [drop, show] = useState(false);
   const pathname = usePathname();
   const menu = useRef<HTMLButtonElement>(null);
-  useEffect(() => { mark(pathname === "/" ? "home" : pathname.slice(1)); }, [pathname]);
   return (
     <header
       onKeyDown={(e) => {
@@ -79,8 +77,8 @@ export default function Header() {
         {links.map((l) => (
           <div key={l} onMouseLeave={() => show(false)}>
             <a
-              className={active === slug(l) ? "current" : ""}
-              href={l === "Home" ? "/" : "/" + slug(l)}
+              className={pathname === navigationHref(l) ? "current" : ""}
+              href={navigationHref(l)}
             >
               {l}
             </a>

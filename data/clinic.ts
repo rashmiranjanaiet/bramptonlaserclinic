@@ -2,17 +2,22 @@ export const site = "https://www.bramptonlaserclinic.com";
 export const phone = "647-709-2737",
   tel = "tel:+16477092737";
 export const address = "10416 Airport Rd, Brampton, ON L6R 3J6";
+export const beforeAfterPath = "/clinical-studies/before-after";
 export const links = [
   "Home",
   "Clinical Studies",
   "Price List",
   "Dermaloca Facials",
-  "Gallery",
+  "Before & After",
   "Treatments",
   "Testimonials",
   "Location",
 ];
-export const slug = (name: string) => name.toLowerCase().replaceAll(" ", "-");
+export function navigationHref(label: string) {
+  if (label === "Home") return "/";
+  if (label === "Before & After") return beforeAfterPath;
+  return "/" + label.toLowerCase().replaceAll(" ", "-");
+}
 export const services = [
   [
     "Laser Hair",

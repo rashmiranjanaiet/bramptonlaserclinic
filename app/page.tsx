@@ -9,7 +9,7 @@ import {
   tel,
   address,
   links,
-  slug,
+  navigationHref,
 } from "@/data/clinic";
 import WelcomeMosaic from "@/components/sections/WelcomeMosaic";
 import Image from "next/image";
@@ -114,7 +114,7 @@ export default function Home() {
           </div>
           <div>
             {links.map((l) => (
-              <a key={l} href={l === "Home" ? "/" : "/" + slug(l)}>
+              <a key={l} href={navigationHref(l)}>
                 {l}
               </a>
             ))}
