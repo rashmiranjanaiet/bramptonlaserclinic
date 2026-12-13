@@ -148,6 +148,14 @@ export const facialDetails = [
       "A personalized facial focused on cleansing and helping skin feel balanced.",
   },
   {
+    name: "Acne Facial",
+    minutes: 75,
+    price: 75,
+    image: "f5",
+    description:
+      "Deep cleansing and exfoliation followed by extractions, massage and a concentrated serum.",
+  },
+  {
     name: "Age-Defying Facial",
     minutes: 75,
     price: 90,
@@ -162,13 +170,5 @@ export const facialDetails = [
     image: "f4",
     description:
       "Deep cleansing, exfoliation and extractions followed by a hand and shoulder massage and customized masque.",
-  },
-  {
-    name: "Acne Facial",
-    minutes: 75,
-    price: 75,
-    image: "f5",
-    description:
-      "Deep cleansing and exfoliation followed by extractions, massage and a concentrated serum.",
   },
 ] as const;

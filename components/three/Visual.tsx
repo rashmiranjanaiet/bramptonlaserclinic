@@ -26,11 +26,20 @@ export default function Visual({
     [finished, setFinished] = useState(false);
   useEffect(() => {
     if (skin) return;
-    const fade = window.setTimeout(() => setLaserVisible(false), 3000);
-    const stop = window.setTimeout(() => setFinished(true), 5200);
+    let fading = false;
+    let finish: number | undefined;
+    const hideLaser = () => {
+      if (fading) return;
+      fading = true;
+      setLaserVisible(false);
+      finish = window.setTimeout(() => setFinished(true), 700);
+    };
+    const stop = window.setTimeout(hideLaser, 1000);
+    window.addEventListener("scroll", hideLaser, { once: true, passive: true });
     return () => {
-      window.clearTimeout(fade);
       window.clearTimeout(stop);
+      window.clearTimeout(finish);
+      window.removeEventListener("scroll", hideLaser);
     };
   }, [skin]);
   useEffect(() => {

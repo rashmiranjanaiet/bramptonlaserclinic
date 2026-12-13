@@ -13,6 +13,7 @@ import {
 } from "@/data/clinic";
 import WelcomeMosaic from "@/components/sections/WelcomeMosaic";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Phone, MapPin } from "lucide-react";
 export default function Home() {
   return (
@@ -70,15 +71,15 @@ export default function Home() {
             </div>
             <h2>Clinical Studies</h2>
             {[
-              ["Hair Removal", "hair_removal"],
-              ["Vascular Lesions", "vascular_lesions"],
-              ["Skin Typing", "skin_typing"],
-              ["Photorejuvenation", "vascular_lesions_photo"],
-            ].map(([l, u]) => (
-              <a key={l} href={site + "/" + u + ".html"} className="row">
+              ["Hair Removal", "/clinical-studies/hair-removal"],
+              ["Vascular Lesions", "/clinical-studies/vascular-lesions"],
+              ["Skin Typing", "/clinical-studies/skin-typing"],
+              ["Photorejuvenation", "/clinical-studies/photorejuvenation"],
+            ].map(([l, href]) => (
+              <Link key={l} href={href} className="row">
                 {l}
                 <ArrowUpRight />
-              </a>
+              </Link>
             ))}
           </div>
           <Compare />

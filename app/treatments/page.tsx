@@ -13,8 +13,9 @@ export default function Page() {
   return <PageShell title="Treatments" kicker="Explore our services" hideHero>
     <section className="treatments-image-hero" aria-label="Explore our services">
       <Image src="/images/treatments/radiant-beauty-collage.png" alt="Collage showing beauty and skin treatments" fill priority sizes="100vw" />
+      <div className="treatments-image-heading"><span className="eyebrow"><span />Our Services</span><h1>Treatments</h1></div>
     </section>
-    <Treatments />
+    <Treatments hideHeading />
     <Technology />
     <section className="blockpad closing">
       <h2>Find your <em>next step.</em></h2>

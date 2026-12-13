@@ -1,13 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { Book } from "../layout/Header";
-import Visual from "../three/Visual";
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
-  const [i, change] = useState(0),
-    [open, set] = useState(false);
+  const [i, change] = useState(0);
   const slides = [
     {
       title: "Laser Hair Removal",
@@ -22,8 +19,6 @@ export default function Hero() {
       image: "/images/hero-sequence/02-lash-extensions.png",
       focus: "84% 50%",
       mobileFocus: "88% 50%",
-      zoom: 0.56,
-      mobileZoom: 0.68,
       description: "Explore lash extensions with a style suited to you.",
     },
     {
@@ -92,7 +87,6 @@ export default function Hero() {
         (next * (section.current!.offsetHeight - innerHeight)) / 8,
       behavior: "smooth",
     });
-    set(false);
   }
   return (
     <section
@@ -114,39 +108,12 @@ export default function Hero() {
               className="hero-slide-image"
               style={{
                 opacity: i === n ? 1 : 0,
+                filter: n === 0 ? "brightness(0.94)" : undefined,
                 ["--image-focus" as string]: item.focus,
                 ["--image-focus-mobile" as string]: item.mobileFocus,
-                ["--image-zoom" as string]: item.zoom ?? 1,
-                ["--image-zoom-mobile" as string]: item.mobileZoom ?? item.zoom ?? 1,
               }}
             />
           ))}
-          <Visual index={i} />
-          <div className="spot">
-            <button
-              aria-label="About featured treatment"
-              aria-expanded={open}
-              onClick={() => set(!open)}
-            >
-              {open ? <X /> : <Plus />}
-            </button>
-            {open && (
-              <div>
-                <strong>{slide.title}</strong>
-                <p>{slide.description}</p>
-                <a
-                  href="/treatments"
-                  onClick={() =>
-                    window.dispatchEvent(
-                      new CustomEvent("preview", { detail: i }),
-                    )
-                  }
-                >
-                  Explore treatment ↓
-                </a>
-              </div>
-            )}
-          </div>
         </div>
         <div className="copy">
           <div className="eyebrow">
@@ -154,17 +121,17 @@ export default function Hero() {
             Brampton Laser Clinic
           </div>
           <div aria-live="polite" key={i} className="type">
-            <h1 className={slide.title.length > 17 ? "long" : ""}>
-              {slide.title.split(" ").slice(0, -1).join(" ")}{" "}
-              <em>{slide.title.split(" ").at(-1)}</em>
-            </h1>
+            {slide.title === "Skin Typing" ? (
+              <a href="/clinical-studies/skin-typing" aria-label="Explore Skin Typing clinical studies"><h1>
+                Skin <em>Typing</em>
+              </h1></a>
+            ) : (
+              <h1 className={slide.title.length > 17 ? "long" : ""}>
+                {slide.title.split(" ").slice(0, -1).join(" ")}{" "}
+                <em>{slide.title.split(" ").at(-1)}</em>
+              </h1>
+            )}
             <p>{slide.description}</p>
-          </div>
-          <div className="actions">
-            <Book name={slide.title} />
-            <a href="/treatments">
-              Explore Treatments <ArrowDown size={17} />
-            </a>
           </div>
         </div>
         <div className="slides">

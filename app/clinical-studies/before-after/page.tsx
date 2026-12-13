@@ -1,9 +1,10 @@
 ﻿import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import PageShell from "@/components/layout/PageShell";
 import { beforeAfterPath } from "@/data/clinic";
 import { originalImages } from "@/data/originalImages";
 import GalleryTopics from "./GalleryTopics";
+import PhotoLightbox from "./PhotoLightbox";
 import styles from "./gallery.module.css";
 
 export const metadata = {
@@ -34,31 +35,20 @@ export default function BeforeAfter() {
   return (
     <PageShell title="Before & After" kicker="Clinical Studies" hideHero>
       <section className={styles.hero} aria-labelledby="gallery-title">
+        <figure className={styles.banner}>
+          <div className={styles.bannerImage}>
+            <Image src="/images/gallery-before-after.webp" alt="Side-by-side facial skin comparison" fill preload sizes="100vw" />
+          </div>
+        </figure>
         <div className={styles.heroHead}>
           <div>
             <div className="eyebrow"><span />Clinical Studies</div>
-            <h1 id="gallery-title">Before <em>&amp; after.</em></h1>
+            <h1 id="gallery-title">Clinical Studies <em>Before &amp; After</em></h1>
           </div>
           <a href="#gallery-library" className={styles.jump}>
             Browse by topic <ArrowDown size={17} aria-hidden="true" />
           </a>
         </div>
-        <figure className={styles.banner}>
-          <div className={styles.bannerImage}>
-            <Image
-              src="/images/gallery-before-after.webp"
-              alt="Side-by-side facial skin comparison"
-              fill
-              preload
-              sizes="(max-width: 760px) 88vw, (max-width: 1370px) 86vw, 1180px"
-            />
-            <span className={styles.bannerDots} aria-hidden="true" />
-          </div>
-          <figcaption>
-            <span>Before</span>
-            <span>After</span>
-          </figcaption>
-        </figure>
       </section>
 
       <section id="gallery-library" className={styles.library} aria-labelledby="gallery-library-title">
@@ -91,16 +81,7 @@ export default function BeforeAfter() {
                     const label = `${name} image ${index + 1}`;
                     return (
                       <figure key={image.src} className={styles.photo}>
-                        <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open ${label} in a new tab`}>
-                          <Image
-                            src={image.src}
-                            alt={label}
-                            fill
-                            sizes="(max-width: 760px) 43vw, (max-width: 1060px) 29vw, 235px"
-                            loading="lazy"
-                          />
-                          <ArrowUpRight size={15} className={styles.openPhoto} aria-hidden="true" />
-                        </a>
+                        <PhotoLightbox images={images.map(photo=>photo.src)} startIndex={index} topic={name}/>
                       </figure>
                     );
                   })}

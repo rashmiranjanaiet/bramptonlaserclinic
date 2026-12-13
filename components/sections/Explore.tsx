@@ -7,14 +7,15 @@ import {motion,MotionConfig} from 'motion/react'
 import {services,site,phone,tel} from '@/data/clinic'
 import {Book} from '../layout/Header'
 const SkinAnatomy=dynamic(()=>import('../three/SkinAnatomy'),{ssr:false})
-export function Treatments(){
-const [i,set]=useState(0),s=services[i]
-const detailHref=i===8?'/dermaloca-facials':i===6?'/treatments#technology':`/treatments/${['hair-removal','skin-rejuvenation','lash-extensions','lash-lift','microblading','facial-vessels','','facial-vessels'][i]}`
-useEffect(()=>{function update(e:Event){set((e as CustomEvent<number>).detail)}window.addEventListener('preview',update);return()=>window.removeEventListener('preview',update)},[])
-return <section className="blockpad" id="treatments"><noscript>{services.map(v=><details key={v.name}><summary>{v.name}</summary><p>{v.description}</p></details>)}</noscript><div className="eyebrow"><span/>Our Services</div><h2>Treatments</h2>
-<div className="split treatment-selector"><div>{services.map((v,j)=><button key={v.name} className="row" aria-pressed={i===j} onClick={()=>{set(j);if(innerWidth<=760)requestAnimationFrame(()=>document.querySelector('#treatments article')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))}}>{j===8?'Dermalogica Facials':v.name}<ArrowUpRight/></button>)}</div>
-<article aria-live="polite"><a className="service-reel service-reel-link" href={detailHref} aria-label={`Explore ${s.name} details`}><Image key={i} className="service-selected-image" alt={s.name} src={`/images/service-selector/${String(i+1).padStart(2,'0')}.png`} fill sizes="(max-width:760px) 95vw, 42vw"/><span>View treatment details ↗</span></a>
-<h3>{i===8?'Dermalogica Facials':s.name}</h3><p>{s.description}</p><a className="textlink" href={detailHref}>Explore full details →</a><Book name={s.name}/></article></div></section>}
+export function Treatments({hideHeading=false}:{hideHeading?:boolean}){
+const treatmentServices=[{name:'Overview',description:'Explore treatment guides for women and men.'},...services.filter((_,index)=>![6,7,8].includes(index))]
+const [i,set]=useState(0),s=treatmentServices[i]
+const detailHref=`/treatments/${['overview','hair-removal','skin-rejuvenation','lash-extensions','lash-lift','microblading','facial-vessels'][i]}`
+useEffect(()=>{function update(e:Event){const value=(e as CustomEvent<number>).detail;if(value<6)set(value+1)}window.addEventListener('preview',update);return()=>window.removeEventListener('preview',update)},[])
+return <section className="blockpad" id="treatments"><noscript>{treatmentServices.map(v=><details key={v.name}><summary>{v.name}</summary><p>{v.description}</p></details>)}</noscript>{!hideHeading&&<><div className="eyebrow"><span/>Our Services</div><h2>Treatments</h2></>}
+<div className="split treatment-selector"><div>{treatmentServices.map((v,j)=><button key={v.name} className="row" aria-pressed={i===j} onClick={()=>{set(j);if(innerWidth<=760)requestAnimationFrame(()=>document.querySelector('#treatments article')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))}}>{v.name}<ArrowUpRight/></button>)}</div>
+<article aria-live="polite"><a className="service-reel service-reel-link" href={detailHref} aria-label={`Explore ${s.name} details`}><Image key={i} className="service-selected-image" alt={s.name} src={i===0?'/images/treatment-overview/overview-hero.png':`/images/service-selector/${String(i).padStart(2,'0')}.png`} fill sizes="(max-width:760px) 95vw, 42vw"/><span>View treatment details ↗</span></a>
+<h3>{s.name}</h3><p>{s.description}</p><a className="textlink" href={detailHref}>Explore full details →</a><Book/></article></div></section>}
 const anatomy=[
   {name:'Epidermis',detail:'The outer protective layer contains melanin. Light passes through or is absorbed here depending on wavelength and skin pigmentation. Surface cooling and settings help limit unwanted heating.',x:72,y:31},
   {name:'Dermis',detail:'The dermis contains collagen, blood vessels and hair follicles. Some rejuvenation treatments create controlled heat here, followed by tissue repair and collagen remodeling over time.',x:68,y:55},

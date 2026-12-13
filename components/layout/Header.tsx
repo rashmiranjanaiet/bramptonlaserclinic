@@ -1,27 +1,28 @@
 "use client";
 import Image from "next/image";
-import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
-import { links, navigationHref, services } from "@/data/clinic";
-import { useState, useRef } from "react";
+import { Menu, X, ChevronDown, Phone } from "lucide-react";
+import { links, navigationHref, services, tel } from "@/data/clinic";
+import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
-export function Book({ name = "" }: { name?: string }) {
+import HeaderWalkers from "./HeaderWalkers";
+export function Book() {
   return (
-    <a
-      className="cta"
-      href="/location#consultation"
-      onClick={() =>
-        window.dispatchEvent(new CustomEvent("selectService", { detail: name }))
-      }
-    >
-      Book Consultation <ArrowUpRight size={19} />
+    <a className="cta" href={tel} aria-label="Call Brampton Laser Clinic to book a consultation">
+      Book Consultation <Phone size={19} />
     </a>
   );
 }
 export default function Header() {
   const [open, set] = useState(false),
-    [drop, show] = useState(false);
+    [drop, show] = useState(false),
+    [phoneOpen, setPhoneOpen] = useState(false);
   const pathname = usePathname();
   const menu = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!phoneOpen) return;
+    const timeout = window.setTimeout(() => setPhoneOpen(false), 1500);
+    return () => window.clearTimeout(timeout);
+  }, [phoneOpen]);
   return (
     <header
       onKeyDown={(e) => {
@@ -29,12 +30,14 @@ export default function Header() {
           if (open) menu.current?.focus();
           set(false);
           show(false);
+          setPhoneOpen(false);
         }
       }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) {
           show(false);
           set(false);
+          setPhoneOpen(false);
         }
       }}
       onClick={(e) => {
@@ -44,6 +47,7 @@ export default function Header() {
         }
       }}
     >
+      <HeaderWalkers />
       <a className="skip" href="#main">
         Skip to content
       </a>
@@ -58,6 +62,15 @@ export default function Header() {
           unoptimized
         />
       </a>
+      <div className="header-socials" aria-label="Social media">
+        <a href="https://www.facebook.com/search/top?q=Brampton%20Laser%20Clinic" target="_blank" rel="noopener noreferrer" aria-label="Find Brampton Laser Clinic on Facebook"><span className="social-facebook">f</span></a>
+        <a href="https://x.com/search?q=Brampton%20Laser%20Clinic" target="_blank" rel="noopener noreferrer" aria-label="Find Brampton Laser Clinic on X"><span className="social-twitter">𝕏</span></a>
+        <div className="header-phone">
+          <button type="button" aria-label="Show phone number" aria-expanded={phoneOpen} aria-controls="header-phone-number" onClick={() => setPhoneOpen(!phoneOpen)}><Phone size={16} /></button>
+          {phoneOpen && <a id="header-phone-number" className="header-phone-number" href="tel:+16477092737">647-709-2737</a>}
+        </div>
+        <a href="https://www.instagram.com/explore/search/keyword/?q=Brampton%20Laser%20Clinic" target="_blank" rel="noopener noreferrer" aria-label="Find Brampton Laser Clinic on Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="18" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>
+      </div>
       <button
         className="burger"
         aria-label="Menu"
@@ -74,7 +87,7 @@ export default function Header() {
         className={open ? "opened" : ""}
         aria-label="Main"
       >
-        {links.map((l) => (
+        {links.filter((l) => l !== "Before & After").map((l) => (
           <div key={l} onMouseLeave={() => show(false)}>
             <a
               className={pathname === navigationHref(l) ? "current" : ""}
@@ -93,6 +106,7 @@ export default function Header() {
                 </button>
                 {drop && (
                   <aside>
+                    <a href="/treatments/overview">Overview</a>
                     {services.map((s, i) => (
                       <a
                         key={s.name}
@@ -113,7 +127,6 @@ export default function Header() {
           </div>
         ))}
       </nav>
-      <Book />
     </header>
   );
 }

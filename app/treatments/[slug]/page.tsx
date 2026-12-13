@@ -8,7 +8,7 @@ import SkinRejuvenationDetail from '@/components/sections/SkinRejuvenationDetail
 import FacialVesselsDetail from '@/components/sections/FacialVesselsDetail';
 import TreatmentTransitionHero from '@/components/sections/TreatmentTransitionHero';
 
-export function generateStaticParams(){return treatmentDetails.map(({slug})=>({slug}));}
+export function generateStaticParams(){return treatmentDetails.filter(({slug})=>slug!=='overview').map(({slug})=>({slug}));}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const detail=treatmentDetails.find(item=>item.slug===slug);return {title:`${detail?.title??'Treatment'} | Brampton Laser Clinic`,description:detail?.intro};}
 export default async function Page({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params;

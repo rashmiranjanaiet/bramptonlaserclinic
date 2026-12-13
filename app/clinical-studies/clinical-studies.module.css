@@ -8,3 +8,38 @@
 .vascularLead{grid-template-columns:minmax(0,45%) minmax(0,1fr);gap:6vw;min-height:720px}.vascularLead .detailImage{order:-1;aspect-ratio:auto;height:min(78vh,850px);margin-left:calc(-1 * var(--pad));border-radius:0}.vascularLead .detailImage img{object-fit:contain;object-position:left bottom}.vascularLead h1{font-size:clamp(62px,6vw,125px)}@media(max-width:760px){.vascularLead{grid-template-columns:1fr;min-height:0;gap:30px}.vascularLead .detailImage{height:480px;margin-right:calc(-1 * var(--pad))}.vascularLead h1{font-size:clamp(58px,12vw,90px)}}
 .detail:has(.vascularLead){padding-top:clamp(30px,3vw,60px)}.detail:has(.vascularLead) .back{margin-bottom:22px}.vascularLead{align-items:start;min-height:0;margin-bottom:70px}.vascularLead .detailImage{height:min(74vh,760px);margin-top:-15px}.vascularLead .detailImage img{object-position:right top}.vascularLead>div:first-child{padding-top:clamp(50px,8vh,110px)}@media(max-width:760px){.vascularLead .detailImage{height:420px;margin-top:0}.vascularLead>div:first-child{padding-top:0}}
 .hairLead{position:relative;display:block;min-height:min(70vw,860px);margin-top:0}.hairLead .detailImage{position:absolute;inset:0 calc(-1 * var(--pad));aspect-ratio:auto;border-radius:0}.hairLead .detailImage img{object-fit:cover;object-position:center}.hairLead>div:first-child{position:relative;z-index:1;width:43%;margin-left:auto;padding-top:clamp(90px,12vw,230px)}.hairLead h1{font-size:clamp(62px,6vw,125px)}.pdfIcon{object-fit:cover;border-radius:6px;flex:none}.detailItems a .pdfIcon{width:38px;height:38px}@media(max-width:760px){.hairLead{min-height:700px}.hairLead .detailImage{inset:0 calc(-1 * var(--pad))}.hairLead .detailImage img{object-position:35%}.hairLead>div:first-child{width:56%;padding-top:70px}.hairLead h1{font-size:clamp(52px,10vw,82px)}.hairLead p{font-size:15px}}
+.detail{padding-top:clamp(28px,3vw,56px)}.detail .back{margin-bottom:24px}.detailLead{margin-bottom:48px}.hairLead>div:first-child{padding-top:clamp(48px,7vw,130px)}@media(max-width:760px){.detail{padding-top:24px}.detail .back{margin-bottom:18px}.hairLead>div:first-child{padding-top:52px}}
+.detailImage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:0 18px 40px #654b4b28}.hairLead .detailImage>img{object-position:center}.vascularLead .detailImage>img{object-fit:contain;object-position:right top}
+.cardsSection{padding-top:clamp(50px,5vw,90px);padding-bottom:clamp(50px,5vw,90px)}.detail{padding-top:clamp(45px,5vw,85px);padding-bottom:clamp(45px,5vw,85px)}@media(max-width:760px){.cardsSection,.detail{padding-top:40px;padding-bottom:40px}}
+.vascularLayout{display:grid;grid-template-columns:minmax(0,34%) minmax(0,34%) minmax(0,1fr);gap:2.5vw;align-items:start}
+.vascularPhoto{position:sticky;top:calc(var(--head) + 34px);height:calc(100svh - var(--head) - 70px);margin-left:1.5vw;overflow:hidden}
+.vascularPhoto img{object-fit:contain;object-position:right center}
+.vascularLayout .detailItems{background:transparent;border-top:1px solid #ddd}
+.vascularLayout .detailItems a{background:#fff;margin:0 0 9px;padding:15px 12px;gap:9px;border:1px solid #e8e4e3;border-radius:9px;font-size:clamp(12px,.95vw,17px);line-height:1.3}
+.vascularLayout .detailItems a span{font-size:11px}
+.vascularLayout .detailItems a .pdfIcon{width:28px;height:28px}
+.vascularLayout .detailItems a svg:last-child{width:15px;flex:none}
+.vascularTitle{position:sticky;top:calc(var(--head) + 18px);padding-top:0}
+.vascularTitle h1{font-size:clamp(48px,4.7vw,100px);line-height:.98;margin:0;white-space:normal;overflow-wrap:normal}
+@keyframes pdf-rise{from{opacity:.35;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@supports (animation-timeline:view()){
+  .vascularLayout .detailItems a{animation:pdf-rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+}
+.hairLead .detailImage{overflow:hidden}
+.hairLead > .detailImage:first-child{position:absolute;inset:0 calc(-1 * var(--pad));width:auto;margin:0;padding:0;aspect-ratio:auto}
+.hairLead .hairTitle{position:absolute;z-index:2;top:clamp(24px,5vw,85px);right:var(--pad);width:48%;margin:0;color:#161616;font-size:clamp(84px,9vw,180px);line-height:1;text-align:right;white-space:normal;opacity:0;visibility:hidden;transition:opacity .5s ease}
+.hairLead .detailImage:has(img[src*="hair-removal-research"]) .hairTitle{opacity:1;visibility:visible}
+@media(max-width:900px){
+  .vascularLayout{grid-template-columns:1fr 1fr;gap:24px}
+  .vascularPhoto{position:relative;top:auto;grid-column:1;grid-row:1;height:55vw;max-height:540px;margin-left:0}
+  .vascularTitle{position:relative;top:auto;grid-column:2;grid-row:1;align-self:start}
+  .vascularLayout .detailItems{grid-column:1 / -1;grid-row:2}
+}
+@media(max-width:760px){
+  .vascularLayout{display:flex;flex-direction:column}
+  .vascularPhoto{width:100%;height:440px}
+  .vascularTitle{order:-1}
+  .vascularTitle h1{font-size:clamp(58px,13vw,90px)}
+  .vascularLayout .detailItems{width:100%}
+  .hairLead .hairTitle{font-size:clamp(54px,12vw,90px);top:42px;right:var(--pad);width:55%}
+}

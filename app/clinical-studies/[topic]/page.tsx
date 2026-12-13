@@ -1,5 +1,6 @@
 ﻿import PageShell from '@/components/layout/PageShell'
 import Image from 'next/image'
+import OneShotImage from '@/components/sections/OneShotImage'
 import {ArrowLeft,ArrowUpRight} from 'lucide-react'
 import {notFound} from 'next/navigation'
 import {pdfLibrary} from '@/data/pdfLibrary'
@@ -17,11 +18,22 @@ export default async function Page({params}:{params:Promise<{topic:string}>}){
   const selected=topics.find(item=>item.slug===topic)
   if(!selected)notFound()
   const group=pdfLibrary[selected.index]
+  const pdfItems=<div className={styles.detailItems}>{group.items.map((item,n)=><a key={item.file} href={'/pdf/'+item.file} target="_blank" rel="noopener noreferrer"><span>{String(n+1).padStart(2,'0')}</span><Image src="/images/pdf-artwork.png" alt="PDF" width={38} height={38} className={styles.pdfIcon}/><strong>{item.title}</strong><ArrowUpRight size={20}/></a>)}</div>
   return <PageShell title={selected.name} kicker="Clinical Studies" hideHero>
     <section className={`blockpad ${styles.detail}`}>
       <a className={styles.back} href="/clinical-studies"><ArrowLeft size={18}/> All Clinical Studies</a>
-      <div className={`${styles.detailLead} ${topic==='vascular-lesions'?styles.vascularLead:''} ${topic==='hair-removal'?styles.hairLead:''}`}><div><div className="eyebrow"><span/>Research library</div><h1>{selected.name}</h1><p>Browse {group.items.length} research documents related to {selected.name.toLowerCase()}. These publications describe research and technology; they do not predict individual results.</p></div><div className={styles.detailImage}><Image src={selected.image} alt={selected.name} fill priority sizes="(max-width:760px) 100vw, 55vw"/></div></div>
-      <div className={styles.detailItems}>{group.items.map((item,n)=><a key={item.file} href={'/pdf/'+item.file} target="_blank" rel="noopener noreferrer"><span>{String(n+1).padStart(2,'0')}</span><Image src="/images/pdf-artwork.png" alt="PDF" width={38} height={38} className={styles.pdfIcon}/><strong>{item.title}</strong><ArrowUpRight size={20}/></a>)}</div>
+      {topic==='vascular-lesions' ?
+        <div className={styles.vascularLayout}>
+          <div className={styles.vascularPhoto}><Image src={selected.image} alt="Leg treatment illustration" fill priority sizes="(max-width:760px) 90vw, 34vw" /></div>
+          {pdfItems}
+          <div className={styles.vascularTitle}><h1>{selected.name}</h1></div>
+        </div>
+      : <>
+        {topic==='hair-removal' ?
+          <div className={`${styles.detailLead} ${styles.hairLead}`}><div className={styles.detailImage}><OneShotImage animation="/images/treatment-overview/overview-animation.gif" final={selected.image} duration={2000} alt={`${selected.name} research imagery`} /><h1 className={styles.hairTitle}>{selected.name}</h1></div></div>
+        : <div className={styles.detailLead}><div><h1>{selected.name}</h1></div><div className={styles.detailImage}><OneShotImage animation="/images/treatment-overview/overview-animation.gif" final={selected.image} duration={2000} alt={`${selected.name} research imagery`} /></div></div>}
+        {pdfItems}
+      </>}
     </section>
   </PageShell>
 }
