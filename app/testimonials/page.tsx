@@ -10,8 +10,21 @@ export default function Page() {
   return (
     <PageShell title="Testimonials" kicker="Client stories" hideHero>
       <section className="testimonials-hero">
-        <Image src="/images/testimonials-spa-portrait.png" alt="Relaxed spa portrait" fill priority sizes="100vw" />
-        <div className="testimonials-hero-copy"><div className="eyebrow"><span />Client stories</div><h1>Testimonials</h1><p className="coming-soon">Coming soon</p></div>
+        <Image
+          src="/images/testimonials-spa-portrait.png"
+          alt="Relaxed spa portrait"
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="testimonials-hero-copy">
+          <div className="eyebrow">
+            <span />
+            Client stories
+          </div>
+          <h1>Testimonials</h1>
+          <p className="coming-soon">Coming soon</p>
+        </div>
       </section>
     </PageShell>
   );

@@ -21,11 +21,7 @@ function getTopicHash() {
 
 export default function GalleryTopics({ topics }: { topics: GalleryTopic[] }) {
   const picker = useRef<HTMLDetailsElement>(null);
-  const hash = useSyncExternalStore(
-    subscribeToHash,
-    getTopicHash,
-    () => "",
-  );
+  const hash = useSyncExternalStore(subscribeToHash, getTopicHash, () => "");
   const active = topics.find((topic) => topic.id === hash) ?? topics[0];
 
   return (
@@ -35,7 +31,11 @@ export default function GalleryTopics({ topics }: { topics: GalleryTopic[] }) {
         <span className={styles.hideTopics}>Hide topics</span>
         <ChevronDown size={18} aria-hidden="true" />
       </summary>
-      <nav aria-label="Gallery topics" className={styles.topics} data-lenis-prevent>
+      <nav
+        aria-label="Gallery topics"
+        className={styles.topics}
+        data-lenis-prevent
+      >
         {topics.map(({ id, name, count }) => (
           <a
             key={id}
@@ -47,7 +47,9 @@ export default function GalleryTopics({ topics }: { topics: GalleryTopic[] }) {
           >
             <span className={styles.topicDot} aria-hidden="true" />
             <span>{name}</span>
-            <span className={styles.topicCount} aria-label={count + " images"}>{count}</span>
+            <span className={styles.topicCount} aria-label={count + " images"}>
+              {count}
+            </span>
             <ChevronRight size={15} aria-hidden="true" />
           </a>
         ))}

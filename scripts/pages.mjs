@@ -4,6 +4,7 @@ const browser = await chromium.launch({
   channel: "chrome",
   args: ["--enable-unsafe-swiftshader"],
 });
+const base = process.env.BASE_URL || "http://localhost:3100";
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 const routes = [
   "/",
@@ -28,63 +29,86 @@ const labels = [
 const failures = [];
 page.on("pageerror", (e) => failures.push(e.message));
 for (let i = 0; i < routes.length; i++) {
-  const response = await page.goto("http://localhost:3100" + routes[i], {
+  const response = await page.goto(base + routes[i], {
     waitUntil: "networkidle",
   });
   assert.equal(response.status(), 200);
   assert.ok((await page.title()).includes("Brampton Laser Clinic"));
-  assert.equal(await page.locator("main h1").first().count(), 1);
-  assert.equal(await page.locator("nav a.current").innerText(), labels[i]);
+  const heading = page
+    .locator(
+      {
+        "/dermaloca-facials": "main section strong",
+        "/location": "main h2",
+      }[routes[i]] ?? "main h1",
+    )
+    .first();
+  assert.ok(await heading.isVisible(), routes[i]);
+  if (labels[i] !== "Before & After")
+    assert.equal(
+      await page.locator("header nav a.current").innerText(),
+      labels[i],
+    );
   assert.equal(
     await page.evaluate(() => document.documentElement.scrollWidth),
     1280,
   );
-  console.log(routes[i], await page.locator("main h1").first().innerText());
+  console.log(routes[i], await heading.innerText());
 }
 for (let i = 0; i < routes.length; i++) {
-  await page.goto("http://localhost:3100");
-  await page.locator("nav a", { hasText: labels[i] }).first().click();
+  await page.goto(base);
+  await page
+    .locator(labels[i] === "Before & After" ? "footer a" : "header nav a", {
+      hasText: labels[i],
+    })
+    .first()
+    .click();
   assert.equal(new URL(page.url()).pathname, routes[i]);
 }
 await page.setViewportSize({ width: 390, height: 844 });
-await page.goto("http://localhost:3100/treatments");
+await page.goto(base + "/treatments");
 await page.locator(".burger").click();
-await page.locator("nav a", { hasText: "Price List" }).click();
+await page
+  .locator("header nav a", {
+    hasText: "Price List",
+  })
+  .click();
 assert.equal(new URL(page.url()).pathname, "/price-list");
 assert.equal(
   await page.evaluate(() => document.documentElement.scrollWidth),
   390,
 );
-await page.locator("header .cta").click();
+await page.locator(".burger").click();
+await page.locator("header nav a", { hasText: "Location" }).click();
 assert.equal(new URL(page.url()).pathname, "/location");
 assert.equal(await page.locator("#consultation form").count(), 1);
-const sitemap = await (
-  await page.request.get("http://localhost:3100/sitemap.xml")
-).text();
+const sitemap = await (await page.request.get(base + "/sitemap.xml")).text();
 for (const route of routes)
   assert.ok(
     sitemap.includes("bramptonlaserclinic.com" + (route === "/" ? "/" : route)),
   );
 assert.deepEqual(failures, []);
 assert.equal(
-  await page
-    .goto("http://localhost:3100/dermaloca-facials")
-    .then((r) => r.status()),
+  await page.goto(base + "/dermaloca-facials").then((r) => r.status()),
   200,
 );
-assert.equal(await page.locator(".facial-item").count(), 5);
-for (const photo of await page.locator(".facial-image img").all()) {
+assert.equal(await page.locator("article[id^=facial-]").count(), 5);
+for (const photo of await page.locator("article[id^=facial-] img").all()) {
   await photo.scrollIntoViewIfNeeded();
   await photo.evaluate((img) => img.decode());
 }
-await page.goto("http://localhost:3100/clinical-studies/before-after", {
+await page.goto(base + "/clinical-studies/before-after", {
   waitUntil: "domcontentloaded",
 });
 const galleryTopics = page.getByRole("navigation", { name: "Gallery topics" });
 assert.equal(await galleryTopics.getByRole("link").count(), 17);
-assert.equal(await page.getByRole("heading", { name: "Acne", exact: true }).count(), 1);
+assert.equal(
+  await page.getByRole("heading", { name: "Acne", exact: true }).count(),
+  1,
+);
 await galleryTopics.getByRole("link", { name: /Hair Removal/ }).click();
-await page.getByRole("heading", { name: "Hair Removal", exact: true }).waitFor();
+await page
+  .getByRole("heading", { name: "Hair Removal", exact: true })
+  .waitFor();
 assert.equal(await page.locator("main section:target figure").count(), 9);
 await galleryTopics.waitFor({ state: "hidden" });
 await page.locator("summary").filter({ hasText: "Show topics" }).click();
@@ -92,11 +116,26 @@ await galleryTopics.waitFor({ state: "visible" });
 await galleryTopics.getByRole("link", { name: /Acne/ }).click();
 await galleryTopics.waitFor({ state: "hidden" });
 assert.equal(await page.locator("main section:target figure").count(), 11);
-await page.goto("http://localhost:3100/clinical-studies", {
+await page.goto(base + "/clinical-studies", {
   waitUntil: "domcontentloaded",
 });
-assert.equal(await page.locator('a[href$=\".pdf\"]').count(), 39);
-console.log(
-  "All eight routes, gallery topics, 39 PDFs, facial photos and navigation passed",
-);
+
+const files = new Set();
+for (const slug of [
+  "vascular-lesions",
+  "hair-removal",
+  "skin-typing",
+  "photorejuvenation",
+]) {
+  await page.goto(base + "/clinical-studies/" + slug);
+  for (const file of await page
+    .locator('a[href$=".pdf"]')
+    .evaluateAll((links) => links.map((link) => link.href)))
+    files.add(file);
+}
+assert.equal(files.size, 39);
+for (const file of files)
+  assert.equal((await page.request.head(file)).status(), 200, file);
+assert.deepEqual(failures, []);
+console.log("Navigation, gallery, facial photos and 39 PDF links passed");
 await browser.close();

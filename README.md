@@ -1,63 +1,44 @@
 # Brampton Laser Clinic
 
-Single-page Next.js redesign for Brampton, Ontario. The homepage is statically rendered with client-side controls for the featured treatments, consultation demo and two interactive WebGL scenes.
+Multi-page clinic website built with Next.js App Router, React and TypeScript. The consultation form validates details locally. It does not send patient data or reserve appointments. Booking links open the phone dialer.
 
-[Desktop preview](screenshots/desktop.jpg) · [Mobile preview](screenshots/mobile.jpg) · [Technology illustration](screenshots/technology.png)
+## Run locally
 
-## Local setup
-
-Use Node.js 22 or 24 LTS and npm. The project was also built locally on Node.js 26.5.0. No API keys or environment variables are required.
+Use Node.js 22 or 24 and npm. No API keys are required.
 
 ```sh
 npm ci
-npm run dev
+npm run dev -- --port 3100
 ```
 
-Open http://localhost:3000. To reproduce the production preview, stop the dev server and run
+Open [localhost](http://localhost:3100). For phone testing, use the network URL printed by Next.js on the same Wi-Fi. Restart the dev server after changing networks so the allowed development addresses refresh.
 
-```sh
-npm run check
-npm run build
-true
-```
+## Where to make changes
 
-Run `true
+| Task | Start here |
+| --- | --- |
+| Change phone, address, navigation, services or facial details | `data/clinic.ts` |
+| Edit homepage sections | `app/page.tsx` and `components/sections/` |
+| Edit header, footer or shared page layout | `components/layout/` |
+| Change the booking button | `components/ui/Book.tsx` |
+| Edit treatment copy and audience guides | `data/treatmentDetails.ts` and `data/overviewAudience.ts` |
+| Edit the price tables | `components/sections/PriceSections.tsx` |
+| Update research links | `data/pdfLibrary.ts`, `app/clinical-studies/[topic]/page.tsx` and `public/pdf/` |
+| Adjust scrolling or card gestures | `components/animations/` |
+| Edit the skin model or rendering | `components/three/` and `shaders/` |
 
-## Project map
+The route directory under `app/` determines the URL. The homepage uses its own layout. Other pages generally use `PageShell`. When adding a service, check its order against the numbered artwork and links in both `HomeTreatmentCarousel` and `Treatments`.
 
-- `app` holds the App Router page, global design tokens, responsive rules, metadata, structured data, robots and sitemap.
-- `data/clinic.ts` holds navigation, services, phone, address, prices and questions.
-- `components/layout` and `components/sections` contain navigation, the feature slider, service previews, before and after comparisons, skin-layer controls and consultation demo.
-- `components/animations` coordinates Lenis and GSAP ScrollTrigger. The technology section uses CSS sticky positioning with a scroll-driven camera.
-- `components/three` and `shaders` contain the spline, optical ribbon, particles, laser aperture and animated layer geometry. All meshes are procedural. The skin diagram is illustrative and cannot be used to predict treatment depth, suitability or results.
-- `public` contains local artwork. Next Image handles responsive resizing. The small comparison images stay in their original paired files and use CSS clipping.
-- `scripts/test.mjs` exercises the production site, including axe, form validation, keyboard input, image decoding, mobile navigation and fallbacks.
+## Styles
 
-The stack uses Next.js 16, React 19, TypeScript 5, Tailwind 4, Three.js 0.181, React Three Fiber 9, Drei 10, Motion, GSAP, Lenis, Lucide, Geist and Instrument Serif. See package.json for ranges and package-lock.json for exact resolutions.
+The root layout loads `app/globals.css`. Its imports in `app/styles/` preserve the original cascade, so later rules may override earlier ones. Shared colors, spacing and header height live in `base-and-header.css`. Look for a colocated `.module.css` file when changing a single feature. Test narrow and laptop widths after changing shared styles.
 
-## Design and content decisions
+## Checks
 
-The [original website](https://www.bramptonlaserclinic.com/) separates services across a carousel and several galleries, with different phone numbers in the header and introduction. The redesign gives visitors one service index, pricing by treatment area and a direct telephone link. It uses the original red footer logo on white and the original light logo on black. The browser icon uses the original mark.
-
-- “Laser Hair Removal” leads the feature carousel. “Welcome to Our Website!” remains the introduction. “Mircoblading” and “Last Lift” in the old carousel use the spellings “Microblading” and “Lash Lift” from the [treatment index](https://www.bramptonlaserclinic.com/treatment.html).
-- The header lists 647-709-2737 and 10416 Airport Rd, Brampton, ON L6R 3J6. The old introduction also mentions 647-893-3806. Confirm the preferred contact before launch. The old location.php endpoint returned HTTP 500.
-- Rates come from the [price list](https://www.bramptonlaserclinic.com/price.html) and [Dermaloca Facials](https://www.bramptonlaserclinic.com/dermaloca-facials.html). Each listed six-session package costs five single sessions. Update the data and calculation together if that changes.
-- The [Dermaloca Facials page](https://www.bramptonlaserclinic.com/dermaloca-facials.html) supplies the five facial names, descriptions, durations, prices and photographs. The local redesign includes a dedicated seventh page with an image for each facial. The price page includes original body-area illustrations for all 20 hair removal entries and photographs for both photo facial entries.
-- The [testimonials page](https://www.bramptonlaserclinic.com/testimonials.html) says “Coming Soon”. No authentic reviews were available for a carousel. No review ratings, opening hours, valid social destinations, privacy policy or other legal links were supplied on the inspected pages.
-- The hero portrait is AI-generated editorial artwork. It depicts no patient outcome. The remaining service images come from the existing clinic site. The [comparison source](https://www.bramptonlaserclinic.com/skin-rejuvenation.html) credits Haneef Alibhai, MD and Sean Doherty, MD. These examples belong to outside physicians. Confirm photographic reuse permissions and patient consent for this publication before going live. No verified interior photography was available.
-- The form validates locally. No personal details are stored or submitted and no appointment is booked. The phone links are the live contact method. A real booking integration requires an approved endpoint, server-side validation and privacy disclosures.
-
-## Vercel
-
-1. Put the contents of this project directory in a dedicated private repository. Exclude node_modules, .next and local environment files.
-2. In Vercel, import that repository and select the Next.js preset. Use the directory containing package.json as the root. Use the default output, npm ci and npm run build.
-3. Deploy a preview. Check the phone number, prices, medical copy, photo permissions and any required legal disclosures with the clinic. Keep the demo notice until a booking integration is available.
-4. Preserve the four legacy clinical-library HTML paths and their linked PDFs on the original host or migrate them and update the links in app/page.tsx before moving the domain. The preview uses live links. Update the site constant if the canonical domain changes.
-5. After review, promote the approved build and connect the domain. Check the sitemap, robots file, image optimizer, mobile controls and redirects on the production host.
-
-## Verification scope
-
-The Chrome suite checks horizontal overflow at 1920, 1440, 1280, 1024, 768, 430, 390 and 320 pixels. It also exercises animation-enabled desktop and mobile rendering, reduced motion, no WebGL, and basic no-JavaScript use. The automated accessibility scan covers the page state after form validation. It does not establish complete WCAG compliance. Local paint timings are diagnostic only. Real-device frame rates, Safari, Firefox and a hosted Lighthouse audit remain unverified.
+- `npm run format` formats source files with Prettier. Use `npm run format:check` for a read-only check.
+- `npm run check` checks TypeScript. `npm run build` creates the production build.
+- `npm test` runs Playwright against the running site on port 3100 using installed Google Chrome. Set `BASE_URL` to test another local port.
+- For a production preview, run `npm run build` then `npm start -- --port 3101`. In another terminal run `BASE_URL=http://localhost:3101 npm test`.
 
 ## Original media and research archive
 

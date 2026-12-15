@@ -122,9 +122,14 @@ export default function Hero() {
           </div>
           <div aria-live="polite" key={i} className="type">
             {slide.title === "Skin Typing" ? (
-              <a href="/clinical-studies/skin-typing" aria-label="Explore Skin Typing clinical studies"><h1>
-                Skin <em>Typing</em>
-              </h1></a>
+              <a
+                href="/clinical-studies/skin-typing"
+                aria-label="Explore Skin Typing clinical studies"
+              >
+                <h1>
+                  Skin <em>Typing</em>
+                </h1>
+              </a>
             ) : (
               <h1 className={slide.title.length > 17 ? "long" : ""}>
                 {slide.title.split(" ").slice(0, -1).join(" ")}{" "}

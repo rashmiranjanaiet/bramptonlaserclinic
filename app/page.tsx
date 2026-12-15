@@ -1,16 +1,10 @@
 import Header from "@/components/layout/Header";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Hero from "@/components/sections/Hero";
-import { Compare } from "@/components/sections/Explore";
+import { Compare } from "@/components/sections/Compare";
 import HomeTreatmentCarousel from "@/components/sections/HomeTreatmentCarousel";
 import Motion from "@/components/animations/Motion";
-import {
-  site,
-  phone,
-  tel,
-  address,
-  skinTypingPath,
-} from "@/data/clinic";
+import { site, phone, tel, address, skinTypingPath } from "@/data/clinic";
 import WelcomeMosaic from "@/components/sections/WelcomeMosaic";
 import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";

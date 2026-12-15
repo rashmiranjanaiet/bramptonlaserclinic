@@ -16,14 +16,16 @@ export default function PageShell({
     <>
       <Header />
       <main id="main">
-        {!hideHero && <div className="inner-hero blockpad">
-          <div className="eyebrow">
-            <span />
-            {kicker}
+        {!hideHero && (
+          <div className="inner-hero blockpad">
+            <div className="eyebrow">
+              <span />
+              {kicker}
+            </div>
+            <h1>{title}</h1>
+            <div className="red-rule" />
           </div>
-          <h1>{title}</h1>
-          <div className="red-rule" />
-        </div>}
+        )}
         {children}
       </main>
       <SiteFooter />

@@ -174,7 +174,9 @@ function Rig({ skin, index, loaded }: Props) {
     state = useRef({ progress: 0, x: 0, y: 0 });
   useEffect(() => {
     const s = state.current,
-      trigger = document.querySelector(skin ? "#technology, .facial-orbit" : ".hero")!;
+      trigger = document.querySelector(
+        skin ? "#technology, .facial-orbit" : ".hero",
+      )!;
     const tween = gsap.to(s, {
       progress: 1,
       ease: "none",

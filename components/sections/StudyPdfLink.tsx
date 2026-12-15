@@ -9,7 +9,12 @@ type Study = {
 
 export default function StudyPdfLink({ subject, description, file }: Study) {
   return (
-    <a className={styles.link} href={`/pdf/${file}`} target="_blank" rel="noopener noreferrer">
+    <a
+      className={styles.link}
+      href={`/pdf/${file}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <span className={styles.pdf}>
         <FileText size={24} aria-hidden="true" />
         PDF

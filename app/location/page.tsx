@@ -1,5 +1,5 @@
 import PageShell from "@/components/layout/PageShell";
-import { Consultation } from "@/components/sections/Explore";
+import { Consultation } from "@/components/sections/Consultation";
 import { address, phone, tel } from "@/data/clinic";
 import { MapPin, Phone, ArrowUpRight } from "lucide-react";
 export const metadata = {
@@ -44,9 +44,29 @@ export default function Page() {
             visiting.
           </p>
         </div>
-        <div className="map-panel" aria-label="Satellite map of Brampton Laser Clinic">
-          <iframe title="Brampton Laser Clinic satellite map" src={'https://maps.google.com/maps?q='+encodeURIComponent('Brampton Laser Clinic, 10416 Airport Rd, Brampton, ON L6R 3J6, Canada')+'&t=k&z=17&output=embed'} loading="eager" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-          <div className="map-intro" aria-hidden="true"><div className="map-lines" /><MapPin size={44} /><strong>Brampton Laser Clinic</strong><span>{address}</span></div>
+        <div
+          className="map-panel"
+          aria-label="Satellite map of Brampton Laser Clinic"
+        >
+          <iframe
+            title="Brampton Laser Clinic satellite map"
+            src={
+              "https://maps.google.com/maps?q=" +
+              encodeURIComponent(
+                "Brampton Laser Clinic, 10416 Airport Rd, Brampton, ON L6R 3J6, Canada",
+              ) +
+              "&t=k&z=17&output=embed"
+            }
+            loading="eager"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <div className="map-intro" aria-hidden="true">
+            <div className="map-lines" />
+            <MapPin size={44} />
+            <strong>Brampton Laser Clinic</strong>
+            <span>{address}</span>
+          </div>
         </div>
       </section>
       <section id="consultation" className="blockpad split">

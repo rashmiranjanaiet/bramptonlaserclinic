@@ -14,7 +14,9 @@ export default function useHorizontalCardScroll() {
     const next = (Math.round(track.scrollLeft / step) + direction) * step;
     track.scrollTo({
       left: Math.max(0, Math.min(next, track.scrollWidth - track.clientWidth)),
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
     });
   }, []);
 
@@ -28,30 +30,50 @@ export default function useHorizontalCardScroll() {
     let lastMove = -Infinity;
 
     const isPhotoCentered = () => {
-      const viewportTop = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
+      const viewportTop = Math.max(
+        0,
+        header?.getBoundingClientRect().bottom ?? 0,
+      );
       const viewportHeight = window.innerHeight - viewportTop;
       const frame = imageFrame.getBoundingClientRect();
       const frameCenter = frame.top + frame.height / 2;
       const viewportCenter = viewportTop + viewportHeight / 2;
       const centerTolerance = Math.min(110, viewportHeight / 6);
-      const fullyVisible = frame.top >= viewportTop && frame.bottom <= window.innerHeight;
-      return Math.abs(frameCenter - viewportCenter) <= centerTolerance
-        && (fullyVisible || frame.height > viewportHeight);
+      const fullyVisible =
+        frame.top >= viewportTop && frame.bottom <= window.innerHeight;
+      return (
+        Math.abs(frameCenter - viewportCenter) <= centerTolerance &&
+        (fullyVisible || frame.height > viewportHeight)
+      );
     };
 
     const onWheel = (event: WheelEvent) => {
-      if (!event.cancelable || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (
+        !event.cancelable ||
+        event.ctrlKey ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX)
+      )
+        return;
 
       const deltaMode = event.deltaMode;
       const direction = Math.sign(event.deltaY);
       const atStart = track.scrollLeft <= 1;
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-      if ((direction < 0 && atStart) || (direction > 0 && atEnd) || !isPhotoCentered()) {
+      const atEnd =
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      if (
+        (direction < 0 && atStart) ||
+        (direction > 0 && atEnd) ||
+        !isPhotoCentered()
+      ) {
         // Forward page scroll directly when reduced motion disables Lenis.
         if (reducedMotion.matches) {
           event.preventDefault();
-          const units = deltaMode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight
-            : deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
+          const units =
+            deltaMode === WheelEvent.DOM_DELTA_PAGE
+              ? window.innerHeight
+              : deltaMode === WheelEvent.DOM_DELTA_LINE
+                ? 16
+                : 1;
           window.scrollBy({ top: event.deltaY * units, behavior: "instant" });
         }
         return;
@@ -70,7 +92,10 @@ export default function useHorizontalCardScroll() {
     let advanced = false;
     let pageStart: number | undefined;
     const onTouchStart = (event: TouchEvent) => {
-      start = event.touches.length === 1 && isPhotoCentered() ? event.touches[0] : undefined;
+      start =
+        event.touches.length === 1 && isPhotoCentered()
+          ? event.touches[0]
+          : undefined;
       captured = advanced = false;
       pageStart = undefined;
     };
@@ -87,8 +112,11 @@ export default function useHorizontalCardScroll() {
           return;
         }
         // Some mobile browsers keep vertical gestures inside the last snap point.
-        if ((dy < 0 && track.scrollLeft <= 1) ||
-            (dy > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2)) {
+        if (
+          (dy < 0 && track.scrollLeft <= 1) ||
+          (dy > 0 &&
+            track.scrollLeft + track.clientWidth >= track.scrollWidth - 2)
+        ) {
           pageStart = window.scrollY;
         }
         captured = true;

@@ -4,16 +4,32 @@ import PriceSections from "@/components/sections/PriceSections";
 
 export const metadata = {
   title: "Price List | Brampton Laser Clinic",
-  description: "View published hair removal and photo facial treatment rates. Call the clinic to confirm current prices.",
+  description:
+    "View published hair removal and photo facial treatment rates. Call the clinic to confirm current prices.",
   alternates: { canonical: "/price-list" },
 };
 
 export default function Page() {
-  return <PageShell title="Price List" kicker="Published treatment rates" hideHero>
-    <section className="price-hero">
-      <Image src="/images/price-list/hero.png" alt="Relaxed studio portrait" fill priority sizes="100vw" />
-      <div className="price-hero-copy"><div className="eyebrow"><span />Published treatment rates</div><h1>Price List</h1><p>Thoughtful care, clear pricing.</p></div>
-    </section>
-    <PriceSections />
-  </PageShell>;
+  return (
+    <PageShell title="Price List" kicker="Published treatment rates" hideHero>
+      <section className="price-hero">
+        <Image
+          src="/images/price-list/hero.png"
+          alt="Relaxed studio portrait"
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="price-hero-copy">
+          <div className="eyebrow">
+            <span />
+            Published treatment rates
+          </div>
+          <h1>Price List</h1>
+          <p>Thoughtful care, clear pricing.</p>
+        </div>
+      </section>
+      <PriceSections />
+    </PageShell>
+  );
 }

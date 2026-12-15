@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "check": "tsc --noEmit",
-    "test": "node scripts/pages.mjs"
+    "test": "node scripts/pages.mjs",
+    "format": "prettier --write app components data scripts shaders *.mjs",
+    "format:check": "prettier --check app components data scripts shaders *.mjs"
   },
   "keywords": [],
   "author": "",

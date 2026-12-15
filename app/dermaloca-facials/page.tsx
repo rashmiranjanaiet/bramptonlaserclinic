@@ -10,7 +10,11 @@ export const metadata = {
 };
 export default function Page() {
   return (
-    <PageShell title="Dermaloca Facials" kicker="Five facial experiences" hideHero>
+    <PageShell
+      title="Dermaloca Facials"
+      kicker="Five facial experiences"
+      hideHero
+    >
       <section
         className={styles.banner}
         aria-label="Dermaloca Facials photography"

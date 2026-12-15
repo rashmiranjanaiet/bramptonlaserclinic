@@ -24,9 +24,10 @@ export default function OneShotImage({
   useEffect(() => {
     if (!animation && !initial) return;
     const start = window.setTimeout(() => setSrc(animation ?? final), delay);
-    const end = animation && duration != null
-      ? window.setTimeout(() => setSrc(final), delay + duration)
-      : undefined;
+    const end =
+      animation && duration != null
+        ? window.setTimeout(() => setSrc(final), delay + duration)
+        : undefined;
     return () => {
       window.clearTimeout(start);
       if (end) window.clearTimeout(end);

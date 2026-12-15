@@ -109,7 +109,10 @@ function Story({
           </div>
           <h2>{title}</h2>
           <p>{description}</p>
-          <Link className={styles.link} href={`/treatments/${title.toLowerCase().replaceAll(' ', '-')}`}>
+          <Link
+            className={styles.link}
+            href={`/treatments/${title.toLowerCase().replaceAll(" ", "-")}`}
+          >
             Explore full details <ArrowUpRight size={18} />
           </Link>
           {link && (
@@ -187,7 +190,7 @@ export default function TreatmentGallery() {
                   ? "/dermaloca-facials"
                   : label === "Skin Typing"
                     ? "/treatments#technology"
-                    : `/treatments/${label === "Vascular Lesions" ? "facial-vessels" : label.toLowerCase().replaceAll(' ', '-')}`
+                    : `/treatments/${label === "Vascular Lesions" ? "facial-vessels" : label.toLowerCase().replaceAll(" ", "-")}`
               }
               key={label}
               className={styles.moreCard}
